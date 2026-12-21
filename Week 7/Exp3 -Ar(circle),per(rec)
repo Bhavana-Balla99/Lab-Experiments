@@ -1,0 +1,23 @@
+#include <stdio.h>
+
+#define PI 3.14
+
+int main()
+{
+    float radius, length, breadth;
+    float area, perimeter;
+
+    printf("Enter radius of circle: ");
+    scanf("%f", &radius);
+
+    printf("Enter length and breadth: ");
+    scanf("%f %f", &length, &breadth);
+
+    area = PI * radius * radius;
+    perimeter = 2 * (length + breadth);
+
+    printf("Area of circle = %.2f\n", area);
+    printf("Perimeter of rectangle = %.2f\n", perimeter);
+
+    return 0;
+}
