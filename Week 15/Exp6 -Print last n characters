@@ -1,0 +1,51 @@
+#include <stdio.h>
+
+int main()
+{
+    FILE *fp;
+    char filename[100];
+    int n, ch;
+    long size, start, i;
+
+    printf("Enter file name: ");
+    scanf("%99s", filename);
+
+    printf("Enter number of characters: ");
+    scanf("%d", &n);
+
+    if (n < 0)
+    {
+        printf("Invalid number");
+        return 0;
+    }
+
+    fp = fopen(filename, "rb");
+
+    if (fp == NULL)
+    {
+        printf("File not found");
+        return 0;
+    }
+
+    fseek(fp, 0, SEEK_END);
+    size = ftell(fp);
+
+    if (n > size)
+        n = (int)size;
+
+    start = size - n;
+
+    fseek(fp, start, SEEK_SET);
+
+    printf("Last %d characters:\n", n);
+
+    for (i = 0; i < n; i++)
+    {
+        ch = fgetc(fp);
+        putchar(ch);
+    }
+
+    fclose(fp);
+
+    return 0;
+}
